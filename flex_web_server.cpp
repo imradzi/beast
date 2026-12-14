@@ -223,6 +223,7 @@ http::message_generator handle_request(
                      (target.find("/sales/summary") != std::string_view::npos ||
                       target.find("/invoice") != std::string_view::npos ||
                       target.find("/purchases/summary") != std::string_view::npos ||
+                      target.find("/party-statement.pdf") != std::string_view::npos ||
                       (target.find("/purchases/") != std::string_view::npos &&
                        target.find("/pdf") != std::string_view::npos)))) &&
                    !path.empty()) {
