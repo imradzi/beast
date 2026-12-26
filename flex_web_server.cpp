@@ -289,7 +289,9 @@ http::message_generator handle_request(
         if (dotPos == std::string_view::npos || (slashPos != std::string_view::npos && dotPos < slashPos)) {
             // Don't fallback for API calls
             if (routePath.find("/api/") == std::string_view::npos) {
-                auto indexPath = path_cat(doc_root, "index.html");
+                // path_cat concatenates without adding a separator — keep the
+                // leading slash so this resolves to <doc_root>/index.html.
+                auto indexPath = path_cat(doc_root, "/index.html");
                 beast::error_code ec2;
                 body.open(indexPath.c_str(), beast::file_mode::scan, ec2);
                 if (!ec2) {
