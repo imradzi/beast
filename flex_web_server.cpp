@@ -196,10 +196,12 @@ http::message_generator handle_request(
         // Auto-detect JSON responses (start with { or [)
         bool isJson = (!path.empty() && (path[0] == '{' || path[0] == '['));
 
-        // Detect image content for /api/images/ routes
+        // Detect image content for /api/images/ routes (and org activity media)
         std::string ct;
         std::string_view target = req.target();
-        bool isImagePath = (target.find("/api/images/") != std::string_view::npos);
+        bool isImagePath = (target.find("/api/images/") != std::string_view::npos) ||
+                           (target.find("/api/org/") != std::string_view::npos &&
+                            target.find("/media/") != std::string_view::npos);
         if (isJson)
             ct = "application/json";
         else if (isImagePath && path.size() >= 2) {
